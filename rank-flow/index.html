@@ -1,0 +1,28 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RankFlow</title><link rel="stylesheet" href="style.css">
+<script defer src="lib/tableau.extensions.1.13.0.js"></script><script defer src="core.js"></script><script defer src="app.js"></script></head>
+<body><main><header><div><h1 id="title">RankFlow</h1><p id="subtitle"></p></div>
+<nav><button id="full">Evolución</button><button id="pair">Comparar</button><button id="race">▶ Reproducir</button></nav>
+<button id="gear" aria-label="Configurar" title="Configurar">⚙</button></header>
+<div id="range" hidden>Desde <select id="start" aria-label="Desde"></select> hasta <select id="end" aria-label="Hasta"></select><span id="time"></span></div>
+<div id="state" role="status">Conectando con Tableau…</div>
+<section hidden id="scroll"><svg id="chart" aria-label="Cambios de posición por período"></svg></section>
+<footer hidden id="foot"><span id="info"></span><button id="reset">Ver todas</button></footer>
+<aside hidden id="panel"><header><b>Formato de RankFlow</b><button id="close">Cerrar</button></header>
+<label>Título<input id="heading" maxlength="100" placeholder="Automático"></label>
+<label>Top al cierre (1–100)<input type="number" id="top" min="1" max="100"></label>
+<label>Orden<select id="sort"><option value="desc">Mayor primero</option><option value="asc">Menor primero</option></select></label>
+<label>Empates<select id="ties"><option value="shared">Compartir puesto</option><option value="unique">Alfabético</option></select></label>
+<label>Variación frente a<select id="base"><option value="first">Inicio</option><option value="prev">Período anterior</option></select></label>
+<label>Paleta<select id="palette"><option value="original">Original</option><option value="ocean">Océano</option><option value="warm">Cálida</option></select></label>
+<label>Grosor<input id="width" type="range" min="1" max="9"></label>
+<label>Curvatura<input id="curve" type="range" min="0" max="50"></label>
+<label>Radio de puntos<input id="radius" type="range" min="10" max="22"></label>
+<label>Segundos por período<input type="number" min="0.5" max="10" step="0.5" id="speed"></label>
+<label>Mostrar posiciones<input type="checkbox" id="numbers"></label>
+<label>Mostrar medida<input type="checkbox" id="values"></label>
+<label>Fondo transparente<input type="checkbox" id="clear"></label>
+<p id="error"></p><button id="save">Aplicar</button> <button id="defaults">Restablecer</button></aside>
+<div id="tip" hidden role="tooltip"></div></main></body></html>
