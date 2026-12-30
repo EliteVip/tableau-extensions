@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/xLNYp1fVQHNTzknXFjO+9YqAZSXeV2n9rsOIDmNRVI=' 'sha256-gHL82Iy/Es2aY2+gWbNf5VKy/bw/rZPJh85zz8vlEHg=' 'sha256-AUo4SLtlNURM78ADrMhZepvtkuWmzS2Lo+Gm2PO1q58='; script-src-attr 'none'; style-src 'self'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hourly Clock Chart</title>
+  <link rel="stylesheet" href="style.css" integrity="sha256-xSKBgwUtou+mQjiqLbl+TxFMOemodXqW60SA1PxBBbQ=">
+  <script src="lib/tableau.extensions.1.13.0.js" integrity="sha256-/xLNYp1fVQHNTzknXFjO+9YqAZSXeV2n9rsOIDmNRVI=" defer></script>
+  <script src="core.js" integrity="sha256-gHL82Iy/Es2aY2+gWbNf5VKy/bw/rZPJh85zz8vlEHg=" defer></script>
+  <script src="app.js" integrity="sha256-AUo4SLtlNURM78ADrMhZepvtkuWmzS2Lo+Gm2PO1q58=" defer></script>
+</head>
+<body>
+  <main class="viz" aria-label="Gráfico radial por hora">
+    <header class="top">
+      <h1 id="chartTitle">Distribución por hora</h1>
+      <button id="settingsButton" type="button" aria-label="Configurar gráfico" title="Configurar gráfico" aria-expanded="false" class="settings-trigger">⚙</button>
+    </header>
+    <div id="chartWrap" class="chart-wrap">
+      <svg id="chart" viewBox="-24 -12 448 424" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Reloj radial por hora"></svg>
+      <div id="state" class="state" role="status" hidden></div>
+      <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+    </div>
+    <footer id="legend" class="legend">
+      <div id="scaleBlock" class="scale-block">
+        <div class="scale-title" id="measureName">Medida</div>
+        <div class="color-range" id="colorRange"></div>
+        <div class="scale-values"><span>0</span><span id="maxLabel">—</span></div>
+      </div>
+      <div class="range-block" id="rangeLabel">08:00 a 19:00 · 12 horas</div>
+    </footer>
+    <div id="warning" class="warning" role="status" hidden></div>
+    <aside class="config-panel" id="settingsPanel" aria-label="Configuración" hidden>
+      <div class="panel-heading"><h2>Formato del reloj</h2><button id="closeSettings" type="button" aria-label="Cerrar configuración">×</button></div>
+      <div class="settings-content">
+        <details open>
+          <summary>Rango y escala</summary>
+          <div class="settings-group">
+            <div class="row">
+              <label>Hora inicial<select id="startHour"></select></label>
+              <label>Hora final<select id="endHour"></select></label>
+            </div>
+            <p id="countPreview" class="hint"></p>
+            <label class="check"><input id="showEmpty" type="checkbox"> Mostrar horas sin datos</label>
+            <label>Escala de sectores<select id="scaleMode"><option value="radius">Radio proporcional</option><option value="area">Área proporcional</option></select></label>
+            <label>Tamaño máximo del sector (%)<input id="sectorSize" type="number" min="60" max="100" step="5"></label>
+          </div>
+        </details>
+        <details open>
+          <summary>Colores y sectores</summary>
+          <div class="settings-group">
+            <div class="row">
+              <label>Modo de color<select id="colorMode"><option value="gradient">Degradado</option><option value="solid">Color único</option></select></label>
+              <label>Paleta<select id="palette"><option value="custom">Personalizada</option><option value="green">Verde</option><option value="blue">Azul</option><option value="orange">Naranja</option><option value="purple">Violeta</option><option value="gray">Gris</option></select></label>
+            </div>
+            <div class="row colors"><label id="lowColorLabel">Menor valor<input id="lowColor" type="color"></label><label><span id="highColorLabel">Mayor valor</span><input id="highColor" type="color"></label></div>
+            <div id="palettePreview" class="palette-preview" aria-label="Vista previa de la paleta"></div>
+            <div class="row">
+              <label>Opacidad (%)<input id="opacity" type="number" min="20" max="100" step="5"></label>
+              <label>Grosor del borde<input id="borderWidth" type="number" min="0" max="3" step="0.05"></label>
+              <label>Color de borde<input id="borderColor" type="color"></label>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>Título, fuente y fondo</summary>
+          <div class="settings-group">
+            <label class="check"><input id="showTitle" type="checkbox"> Mostrar título</label>
+            <label>Título<input id="titleText" type="text" maxlength="120"></label>
+            <label>Fuente<select id="font"><option value="system">Segoe UI / sistema</option><option value="arial">Arial</option><option value="verdana">Verdana</option><option value="georgia">Georgia</option><option value="mono">Courier New</option></select></label>
+            <div class="row"><label>Tamaño título<input id="titleSize" type="number" min="10" max="28"></label><label>Color título<input id="titleColor" type="color"></label></div>
+            <div class="row"><label>Alineación<select id="titleAlign"><option value="left">Izquierda</option><option value="center">Centro</option><option value="right">Derecha</option></select></label><label class="check align-end"><input id="titleBold" type="checkbox"> Negrita</label></div>
+            <label class="check"><input id="transparent" type="checkbox"> Fondo transparente</label>
+            <label>Color de fondo<input id="backgroundColor" type="color"></label>
+          </div>
+        </details>
+        <details>
+          <summary>Horas y marcas</summary>
+          <div class="settings-group">
+            <label class="check"><input id="showLabels" type="checkbox"> Mostrar etiquetas horarias</label>
+            <label>Formato de hora<select id="hourFormat"><option value="auto">Automático</option><option value="full">HH:mm</option><option value="short">HH</option></select></label>
+            <div class="row"><label>Tamaño de etiqueta<input id="labelSize" type="number" min="9" max="18"></label><label>Color de etiqueta<input id="labelColor" type="color"></label></div>
+            <label class="check"><input id="showTicks" type="checkbox"> Mostrar marcas horarias</label>
+            <div class="row"><label>Grosor de marca<input id="tickWidth" type="number" min="1" max="6" step="0.1"></label><label>Color de marca<input id="tickColor" type="color"></label></div>
+            <div class="row"><label class="check align-end"><input id="showHub" type="checkbox"> Mostrar centro</label><label>Color del centro<input id="hubColor" type="color"></label></div>
+          </div>
+        </details>
+        <details>
+          <summary>Valores, leyenda y controles</summary>
+          <div class="settings-group">
+            <label class="check"><input id="showValues" type="checkbox"> Mostrar valores en sectores</label>
+            <label>Tamaño de valor<input id="valueSize" type="number" min="8" max="14"></label>
+            <p class="hint">Los sectores con poco espacio omiten el valor para mantener la legibilidad.</p>
+            <label class="check"><input id="showLegend" type="checkbox"> Mostrar escala de color</label>
+            <label class="check"><input id="showRange" type="checkbox"> Mostrar intervalo horario</label>
+            <div class="row"><label>Tamaño de leyenda<input id="legendSize" type="number" min="9" max="15"></label><label>Color de leyenda<input id="legendColor" type="color"></label></div>
+            <label class="check"><input id="showTooltip" type="checkbox"> Mostrar información emergente</label>
+            <label class="check"><input id="showGear" type="checkbox"> Mostrar engranaje en la hoja</label>
+          </div>
+        </details>
+      </div>
+      <p id="saveError" class="error" role="alert" hidden></p>
+      <div class="panel-actions"><button type="button" id="resetSettings" class="neutral">Restablecer</button><button type="button" id="applySettings" class="primary">Aplicar</button></div>
+    </aside>
+  </main>
+</body>
+</html>
