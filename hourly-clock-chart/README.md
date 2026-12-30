@@ -1,4 +1,4 @@
-# Hourly Clock Chart · 1.3.0
+# Hourly Clock Chart · 1.3.1
 
 Una extensión de visualización radial para Tableau. Distribuye una medida numérica entre intervalos horarios y permite personalizar el rango, el título, los colores y el formato del gráfico.
 
@@ -73,5 +73,7 @@ El SDK original de Tableau 1.13.0 se distribuye sin cambios con su licencia MIT 
 - [Repositorio oficial del SDK](https://github.com/tableau/extensions-api/tree/v1.13.0)
 
 ## Verificación de esta versión
+
+La revisión 1.3.1 corrige la lectura de los valores de Tableau mediante las propiedades públicas de la clase DataValue del SDK. Se reprodujo el problema con 24 filas ficticias y se verificó que sus horas y medidas se procesan correctamente después de la corrección.
 
 Se verificó el gráfico en Chromium, incluida la configuración, la agregación mediante una API de Tableau simulada, la invocación simulada del menú Formato de extensión y la comunicación de los ajustes del diálogo. En el mismo navegador se comprobó el bloqueo de una solicitud de red y el rechazo de un JavaScript modificado que no coincidía con su hash. Falta comprobar el manifiesto y la política CSP directamente en Tableau Desktop/Server antes de utilizar información de producción.

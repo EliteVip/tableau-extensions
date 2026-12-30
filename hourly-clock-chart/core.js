@@ -86,8 +86,9 @@
   }
   function raw(cell) {
     if (cell && typeof cell === 'object' && !(cell instanceof Date)) {
-      if (Object.prototype.hasOwnProperty.call(cell,'nativeValue')) return cell.nativeValue;
-      if (Object.prototype.hasOwnProperty.call(cell,'value')) return cell.value;
+      // DataValue del SDK expone getters en su prototipo, no propiedades propias.
+      if ('nativeValue' in cell) return cell.nativeValue;
+      if ('value' in cell) return cell.value;
     }
     return cell;
   }
