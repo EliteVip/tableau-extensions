@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest manifest-version="0.1" xmlns="http://www.tableau.com/xml/extension_manifest">
-  <worksheet-extension id="io.github.elitevip.tableau.rankflow" extension-version="1.0.0">
+  <worksheet-extension id="io.github.elitevip.tableau.rankflow" extension-version="1.0.1">
     <default-locale>es_ES</default-locale>
     <name resource-id="name"/>
     <description>Evolución de posiciones por categoría y período.</description>
@@ -25,7 +25,7 @@
         <role-type>continuous-dimension</role-type>
       </role-spec>
       <fields max-count="1"/>
-      <encoding-icon token="level-radial"/>
+      <encoding-icon token="letter-c"/>
       <tooltip>Una dimensión, por ejemplo Agencia.</tooltip>
     </encoding>
     <encoding id="period">
